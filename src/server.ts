@@ -19,6 +19,19 @@ app.use('/api', apiRoutes);
 // Host the Chatbot Widget Static File
 app.use(express.static(path.join(__dirname, '../../react_frontend/dist')));
 
+// Welcome / Root endpoint
+app.get('/', (req: Request, res: Response) => {
+    res.json({ 
+        status: 'ok', 
+        message: 'Node.js Multi-Tenant API Gateway is running.',
+        endpoints: {
+            health: '/health',
+            chat: '/api/chat',
+            ingest: '/api/ingest'
+        }
+    });
+});
+
 // Health check endpoint
 app.get('/health', (req: Request, res: Response) => {
     res.json({ status: 'ok', message: 'Node.js Multi-Tenant API Gateway (TypeScript) is running.' });
